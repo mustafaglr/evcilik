@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a8436a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Evcilik">
+<title>Evcilik</title>
+<style>
+:root{--bg:#faf7f8;--card:#fff;--tx:#2a2226;--mu:#8a7c82;--ln:#ece4e7;--pr:#a8436a;--ok:#2e8b57;--okbg:#e8f5ee;--warn:#c07a00;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0c0d;--card:#1c1719;--tx:#f1e9ec;--mu:#a1959a;--ln:#2e2629;--pr:#e07aa0;--ok:#5cc28a;--okbg:#1d3328;--warn:#e0a640;--bad:#e8695b}}
+:root[data-theme=dark]{--bg:#171214;--card:#221b1e;--tx:#f1e9ec;--mu:#a1959a;--ln:#352b2f;--pr:#e07aa0;--ok:#5cc28a;--okbg:#1d3328;--warn:#e0a640;--bad:#e8695b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(120deg,#a8436a,#d77a8f 60%,#e9a77f);color:#fff;box-shadow:0 2px 12px #a8436a40}
+header .btn{background:#ffffff26;border-color:#ffffff40;color:#fff;padding:6px 10px}
+header #sync{color:#fff;opacity:.85;font-size:12px}
+header b{font-size:17px;flex:1}
+main{padding:12px 16px;max-width:900px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:8px 0 6px;font-size:11px}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--pr);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--ln);background:var(--card);border-radius:10px;padding:7px 12px}
+.btn.p{background:var(--pr);border-color:var(--pr);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bar input,.bar select{flex:1;min-width:110px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;width:100%}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.stat small{color:var(--mu);display:block}.stat b{font-size:22px}
+.mu{color:var(--mu);font-size:13px}
+h3{margin:4px 0 8px;font-size:15px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px}
+summary{padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1;font-weight:600}
+.prog{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--ln)}
+.row .n{flex:1;min-width:0}
+.row.done .n b{text-decoration:line-through;color:var(--ok)}
+.row.done{background:var(--okbg)}
+.row input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);color:var(--mu);font-weight:600;font-size:12px}
+td.r,th.r{text-align:right}
+tr.grp td{background:var(--bg);font-weight:600}
+tbody tr[data-id]{cursor:pointer}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;margin-bottom:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:8px;font-size:12px;background:var(--ln)}
+.s-Geliyor{background:var(--okbg);color:var(--ok)}.s-Gelmiyor{color:var(--bad)}.s-Bekliyor{color:var(--warn)}
+.cur td{font-weight:700;color:var(--pr)}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--tx)}
+dialog::backdrop{background:#0008}
+dialog form{padding:16px;display:grid;gap:10px}
+dialog label{font-size:13px;color:var(--mu);display:grid;gap:4px}
+dialog .ck{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}
+dialog .ck input{width:22px;height:22px}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.acts .del{margin-right:auto;color:var(--bad)}
+.hero{background:linear-gradient(135deg,#a8436a,#d77a8f 55%,#e9a77f);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 6px 20px #a8436a40;position:relative;overflow:hidden}
+.hero:after{content:"💍";position:absolute;right:-6px;bottom:-14px;font-size:90px;opacity:.18}
+.hero .big{font-size:38px;font-weight:800;line-height:1}
+.hero .bar2{height:8px;background:#ffffff40;border-radius:4px;margin-top:12px;overflow:hidden}.hero .bar2 i{display:block;height:100%;background:#fff}
+.hero button{background:#ffffff2e;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:5px 10px;margin-top:10px}
+.stat .ic{font-size:22px;float:right}
+.card,.stat,details,.tw{box-shadow:0 1px 3px #0000000d}
+.ico{font-size:20px}
+.empty{text-align:center;color:var(--mu);padding:24px}
+</style>
+</head>
+<body>
+<header><b>💍 Evcilik</b><span id="sync"></span><button class="btn" id="theme" title="Tema"></button><button class="btn" id="refresh" title="Yenile">⟳</button><button class="btn" id="who"></button></header>
+<main id="app"></main>
+<nav id="tabs"></nav>
+<dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
+<script>
+const API = 'https://api.jsonbin.io/v3/b/6b0c8d079ae09061bb898aa2';
+const TABS = [['ozet','📊','Özet'],['davetli','👥','Davetli'],['ev','🏠','Ev'],['harcama','💳','Harcama'],['yapilacak','✅','Yapılacak']];
+const DEF_CATS = ['Mutfak','Banyo','Yatak Odası','Salon','Beyaz Eşya','Elektronik','Tekstil','Diğer'];
+const CAT_ICON = {'Mutfak':'🍳','Banyo':'🛁','Yatak Odası':'🛏️','Salon':'🛋️','Beyaz Eşya':'🧺','Elektronik':'📺','Tekstil':'🧵','Diğer':'📦','Balkon':'🪴','Çocuk Odası':'🧸','Çalışma Odası':'💻','Antre':'🚪'};
+const catIcon = c => CAT_ICON[c] || '🏷️';
+const SIDES = ['Gelin','Damat','Ortak'];
+const STATUS = ['Bekliyor','Geliyor','Gelmiyor'];
+const GROUPS = ['Aile','Akraba','Arkadaş','İş','Komşu'];
+const EXP_CATS = ['Düğün Salonu','Nişan','Kına','Gelinlik / Damatlık','Fotoğraf','Takı','Davetiye','Balayı','Ev','Diğer'];
+const PRESET = {
+  'Mutfak':['Tencere seti','Tava seti','Düdüklü tencere','Yemek takımı','Kahvaltı takımı','Çatal-kaşık-bıçak takımı','Çay takımı','Kahve fincanı takımı','Bardak seti','Çaydanlık','Kesme tahtası','Bıçak seti','Saklama kabı seti','Fırın tepsisi','Kevgir / süzgeç','Mutfak robotu','Blender','Tost makinesi','Kettle','Türk kahvesi makinesi','Mikser','Baharatlık'],
+  'Banyo':['Havlu seti','Bornoz seti','Banyo paspası','Duş perdesi','Çamaşır sepeti','Sabunluk seti','Diş fırçalık','Banyo dolabı düzenleyici','Tartı'],
+  'Yatak Odası':['Yatak','Baza / karyola','Nevresim takımı (2+)','Yorgan','Yastık','Pike / battaniye','Alez','Komodin lambası','Gardırop düzenleyici','Askı seti'],
+  'Salon':['Koltuk takımı','Sehpa','Halı','Perde / tül','TV ünitesi','Yemek masası','Sandalye','Kırlent','Avize / lambader'],
+  'Beyaz Eşya':['Buzdolabı','Çamaşır makinesi','Bulaşık makinesi','Fırın / ocak','Mikrodalga','Kurutma makinesi','Süpürge','Ütü','Ütü masası'],
+  'Elektronik':['Televizyon','Modem','Saç kurutma makinesi','Robot süpürge','Klima'],
+  'Tekstil':['Masa örtüsü','Mutfak havlusu','Runner','Seccade'],
+};
+const TODO_PRESET = ['Bütçeyi belirle','Tarihi netleştir','Düğün salonunu ayarla','Nikah başvurusu (belediye)','Sağlık raporu','Fotoğrafçı','Gelinlik / damatlık','Davetiye bastır','Davetiyeleri dağıt','Müzik / DJ','Kuaför / makyaj','Kına organizasyonu','Takılar','Balayı rezervasyonu','Nikah şahitleri','Masa planı'];
+
+let D = norm({}), tab = localStorage.tab || 'ozet', ui = JSON.parse(localStorage.ui || '{}'), lastJson = '';
+const who = () => localStorage.who || '';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl = n => (+n || 0).toLocaleString('tr-TR', {style:'currency', currency:'TRY', maximumFractionDigits:0});
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const today = () => new Date().toISOString().slice(0, 10);
+const mkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+const sum = (a, f) => a.reduce((s, x) => s + (+f(x) || 0), 0);
+
+function norm(r) {
+  r = r && typeof r === 'object' && !Array.isArray(r) ? r : {};
+  for (const k of ['guests','items','expenses','todos']) if (!Array.isArray(r[k])) r[k] = [];
+  if (!Array.isArray(r.cats) || !r.cats.length) r.cats = [...DEF_CATS];
+  r.budget = +r.budget || 0;
+  r.date = r.date || '';
+  delete r.a;
+  return r;
+}
+
+// ---- senkron: her kayıtta en güncel veriyi çek, değişikliği üstüne uygula, geri yaz (iki telefon birbirini ezmesin)
+async function load() {
+  const r = await fetch(API + '/latest', {cache: 'no-store'});
+  if (!r.ok) throw Error('okuma ' + r.status);
+  return norm((await r.json()).record);
+}
+let queue = Promise.resolve();
+const setSync = t => $('#sync').textContent = t;
+function mutate(fn) {
+  fn(D); render();
+  queue = queue.then(async () => {
+    setSync('kaydediliyor…');
+    const fresh = await load();
+    fn(fresh);
+    const r = await fetch(API, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(fresh)});
+    if (!r.ok) throw Error('yazma ' + r.status);
+    D = fresh; lastJson = JSON.stringify(D); setSync('✓ kaydedildi'); render();
+  }).catch(e => { setSync('⚠ hata'); alert('Kaydedilemedi: ' + e.message + '\nSayfayı yenileyip tekrar dene.'); });
+}
+async function refresh(force) {
+  try {
+    setSync('…');
+    const fresh = await load(), j = JSON.stringify(fresh);
+    setSync('✓');
+    if (j === lastJson && !force) return;
+    // yazı yazarken ekranı yenileyip odağı kaçırma
+    if (!force && document.activeElement?.closest('#app') && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    D = fresh; lastJson = j; render();
+  } catch (e) { setSync('⚠ çevrimdışı'); }
+}
+// id ile güvenli işlemler (çakışmada tekrar uygulanabilir)
+const upsert = (list, obj) => d => { const a = d[list], i = a.findIndex(x => x.id === obj.id); i < 0 ? a.push(obj) : a[i] = {...a[i], ...obj}; };
+const remove = (list, id) => d => { d[list] = d[list].filter(x => x.id !== id); };
+
+// ---- form
+function openForm(title, fields, obj, onSave, onDelete) {
+  const f = $('#frm');
+  f.innerHTML = `<h3>${esc(title)}</h3>` + fields.map(x => {
+    const v = obj[x.k] ?? x.def ?? '';
+    if (x.type === 'check') return `<label class="ck"><input type="checkbox" name="${x.k}" ${v ? 'checked' : ''}> ${esc(x.label)}</label>`;
+    let inp;
+    if (x.type === 'select') inp = `<select name="${x.k}">${x.opts.map(o => `<option ${o == v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    else if (x.type === 'textarea') inp = `<textarea name="${x.k}" rows="${x.rows || 2}" placeholder="${esc(x.ph || '')}">${esc(v)}</textarea>`;
+    else inp = `<input name="${x.k}" type="${x.type || 'text'}" ${x.type === 'number' ? 'inputmode="decimal" step="any" min="0"' : ''} value="${esc(v)}" ${x.list ? `list="dl-${x.k}"` : ''} ${x.req ? 'required' : ''} placeholder="${esc(x.ph || '')}">` + (x.list ? `<datalist id="dl-${x.k}">${x.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '');
+    return `<label>${esc(x.label)}${inp}</label>`;
+  }).join('') + `<div class="acts">${onDelete ? '<button type="button" class="btn del">Sil</button>' : ''}<button type="button" class="btn cancel">Vazgeç</button><button class="btn p">Kaydet</button></div>`;
+  const dlg = $('#dlg');
+  f.querySelector('.cancel').onclick = () => dlg.close();
+  if (onDelete) f.querySelector('.del').onclick = () => { if (confirm('Silinsin mi?')) { dlg.close(); onDelete(); } };
+  f.onsubmit = e => {
+    e.preventDefault();
+    const out = {};
+    for (const x of fields) {
+      const el = f.elements[x.k];
+      out[x.k] = x.type === 'check' ? el.checked : x.type === 'number' ? (el.value === '' ? '' : +el.value.replace(',', '.')) : el.value.trim();
+    }
+    dlg.close(); onSave(out);
+  };
+  dlg.showModal();
+  f.querySelector('input:not([type=checkbox]),textarea')?.focus();
+}
+
+// ---- CSV (Excel TR için ; ve BOM)
+function csv(name, cols, rows) {
+  const q = v => { v = String(v ?? ''); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const txt = '﻿' + [cols.map(c => c[1]), ...rows.map(r => cols.map(c => typeof c[0] === 'function' ? c[0](r) : r[c[0]]))].map(r => r.map(q).join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv'}));
+  a.download = name + '-' + today() + '.csv'; a.click();
+}
+
+// ---- hesaplar
+function allExp() {
+  return [
+    ...D.expenses.map(e => ({...e, src: 'harcama'})),
+    ...D.items.filter(i => i.bought && +i.price > 0).map(i => ({id: i.id, name: i.name, cat: 'Ev · ' + i.cat, amount: +i.price, inst: i.inst, date: i.date, by: i.by, src: 'ev'})),
+  ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+function schedule() {
+  const m = {};
+  for (const e of allExp()) {
+    const n = Math.max(1, Math.round(+e.inst || 1)), per = (+e.amount || 0) / n;
+    const d = e.date ? new Date(e.date + 'T12:00') : new Date();
+    for (let i = 0; i < n; i++) {
+      const k = mkey(new Date(d.getFullYear(), d.getMonth() + i, 1));
+      (m[k] = m[k] || []).push({name: e.name, amt: per, i: i + 1, n});
+    }
+  }
+  return m;
+}
+const people = g => Math.max(1, +g.count || 1);
+
+// ---- görünümler
+const V = {};
+V.ozet = () => {
+  const g = D.guests, it = D.items, ex = allExp(), sch = schedule(), cm = mkey(new Date());
+  const st = s => sum(g.filter(x => x.status === s), people);
+  const bought = it.filter(i => i.bought), missing = it.filter(i => !i.bought);
+  const spent = sum(ex, e => e.amount);
+  const sideRows = SIDES.map(s => { const a = g.filter(x => x.side === s); return `<tr><td>${s}</td><td class="r">${sum(a, people)}</td><td class="r">${sum(a.filter(x => x.status === 'Geliyor'), people)}</td></tr>`; }).join('');
+  const catRows = D.cats.map(c => { const a = it.filter(i => i.cat === c); if (!a.length) return ''; const b = a.filter(i => i.bought).length; return `<tr><td>${catIcon(c)} ${esc(c)}</td><td class="r">${b}/${a.length}</td><td class="r">${tl(sum(a.filter(i => i.bought), i => i.price))}</td></tr>`; }).join('');
+  const days = D.date ? Math.ceil((new Date(D.date + 'T00:00') - new Date(today() + 'T00:00')) / 864e5) : null;
+  const tot = it.length + D.todos.length, done = bought.length + D.todos.filter(t => t.done).length, pct = tot ? Math.round(done / tot * 100) : 0;
+  return `
+  <div class="hero">
+    <div style="opacity:.9">${D.date ? new Date(D.date + 'T12:00').toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric', weekday:'long'}) : 'Düğün tarihi girilmedi'}</div>
+    <div class="big">${days === null ? '—' : days > 0 ? days + ' gün' : days === 0 ? 'Bugün! 🎉' : 'Evlendiniz 💕'}</div>
+    <div style="opacity:.9">${days > 0 ? 'kaldı' : ''} · hazırlık %${pct}</div>
+    <div class="bar2"><i style="width:${pct}%"></i></div>
+    <button data-act="wdate">📅 Tarih</button> <button data-act="budget">💰 Bütçe: ${D.budget ? tl(D.budget) : 'gir'}</button>
+  </div>
+  <div class="grid">
+    <div class="stat"><span class="ic">👥</span><small>Davetli (kişi)</small><b>${sum(g, people)}</b><div class="mu">${g.length} kayıt · ✓${st('Geliyor')} · ?${st('Bekliyor')} · ✗${st('Gelmiyor')}</div></div>
+    <div class="stat"><span class="ic">🏠</span><small>Ev alışverişi</small><b>${bought.length}/${it.length}</b><div class="prog"><i style="width:${it.length ? bought.length / it.length * 100 : 0}%"></i></div></div>
+    <div class="stat"><span class="ic">💳</span><small>Toplam harcama</small><b>${tl(spent)}</b>${D.budget ? `<div class="mu">Bütçe ${tl(D.budget)} · kalan ${tl(D.budget - spent)}</div>` : ''}</div>
+    <div class="stat"><span class="ic">📆</span><small>Bu ay ödenecek</small><b>${tl(sum(sch[cm] || [], x => x.amt))}</b><div class="mu">taksitler dahil</div></div>
+    <div class="stat"><span class="ic">🛒</span><small>Eksik ürün</small><b>${missing.length}</b><div class="mu">tahmini ${tl(sum(missing, i => i.price))}</div></div>
+    <div class="stat"><span class="ic">✅</span><small>Yapılacak</small><b>${D.todos.filter(t => !t.done).length}</b><div class="mu">${D.todos.filter(t => t.done).length} tamam</div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Taraf</th><th class="r">Kişi</th><th class="r">Geliyor</th></tr></thead><tbody>${sideRows}</tbody></table></div>
+  ${catRows ? `<div class="tw"><table><thead><tr><th>Ev kategorisi</th><th class="r">Alınan</th><th class="r">Harcanan</th></tr></thead><tbody>${catRows}</tbody></table></div>` : ''}
+  ${missing.length ? `<div class="card"><h3>Eksikler</h3>${D.cats.map(c => { const a = missing.filter(i => i.cat === c); return a.length ? `<div>${catIcon(c)} <b>${esc(c)}:</b> <span class="mu">${a.map(i => esc(i.name)).join(', ')}</span></div>` : ''; }).join('')}</div>` : ''}`;
+};
+
+V.davetli = () => {
+  const f = ui.g || (ui.g = {q: '', side: '', status: '', by: 'side'});
+  const q = f.q.toLocaleLowerCase('tr');
+  let a = D.guests.filter(x => (!f.side || x.side === f.side) && (!f.status || x.status === f.status) && (!q || [x.name, x.group, x.note, x.phone, x.table].join(' ').toLocaleLowerCase('tr').includes(q)));
+  a.sort((x, y) => (x.name || '').localeCompare(y.name || '', 'tr'));
+  const groups = {};
+  for (const x of a) { const k = f.by ? (x[f.by] || '—') : 'Tümü'; (groups[k] = groups[k] || []).push(x); }
+  const body = Object.keys(groups).sort((x, y) => x.localeCompare(y, 'tr')).map(k => {
+    const rows = groups[k];
+    return (f.by ? `<tr class="grp"><td colspan="3">${esc(k)}</td><td class="r">${sum(rows, people)} kişi</td><td class="r">✓${sum(rows.filter(x => x.status === 'Geliyor'), people)}</td></tr>` : '') +
+      rows.map(x => `<tr data-id="${x.id}" data-act="editGuest"><td>${esc(x.name)}${x.note ? ` <span class="mu">· ${esc(x.note)}</span>` : ''}</td><td>${esc(x.side)}</td><td>${esc(x.group)}</td><td class="r">${people(x)}</td><td class="r"><span class="tag s-${esc(x.status)}">${esc(x.status)}</span></td></tr>`).join('');
+  }).join('');
+  const opt = (arr, v, all) => `<option value="">${all}</option>` + arr.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('');
+  return `
+  <div class="bar"><button class="btn p" data-act="addGuest">+ Davetli</button><button class="btn" data-act="bulkGuest">Toplu ekle</button><button class="btn" data-act="csvGuest">Excel'e aktar</button></div>
+  <div class="bar">
+    <input placeholder="Ara…" data-f="g.q" value="${esc(f.q)}">
+    <select data-f="g.side">${opt(SIDES, f.side, 'Tüm taraflar')}</select>
+    <select data-f="g.status">${opt(STATUS, f.status, 'Tüm durumlar')}</select>
+    <select data-f="g.by"><option value="">Gruplama yok</option>${[['side','Tarafa göre'],['group','Gruba göre'],['status','Duruma göre'],['table','Masaya göre'],['by','Ekleyene göre']].map(([v, l]) => `<option value="${v}" ${f.by === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+  </div>
+  <div class="mu" style="margin-bottom:8px">${a.length} kayıt · ${sum(a, people)} kişi</div>
+  ${a.length ? `<div class="tw"><table><thead><tr><th>Ad</th><th>Taraf</th><th>Grup</th><th class="r">Kişi</th><th class="r">Durum</th></tr></thead><tbody>${body}</tbody></table></div>` : '<div class="empty">Henüz davetli yok</div>'}`;
+};
+
+V.ev = () => {
+  const f = ui.e || (ui.e = {show: 'all', open: {}});
+  const flt = i => f.show === 'all' || (f.show === 'missing' ? !i.bought : i.bought);
+  return `
+  <div class="bar"><button class="btn p" data-act="addItem">+ Ürün</button><button class="btn" data-act="addCat">+ Kategori</button><button class="btn" data-act="csvItem">Excel'e aktar</button></div>
+  <div class="bar">${[['all','Tümü'],['missing','Eksikler'],['bought','Alınanlar']].map(([v, l]) => `<button class="btn ${f.show === v ? 'p' : ''}" data-act="evShow" data-v="${v}">${l}</button>`).join('')}</div>
+  ${D.cats.map(c => {
+    const all = D.items.filter(i => i.cat === c), a = all.filter(flt), b = all.filter(i => i.bought);
+    if (f.show !== 'all' && !a.length) return '';
+    a.sort((x, y) => (x.bought - y.bought) || (x.name || '').localeCompare(y.name || '', 'tr'));
+    return `<details data-cat="${esc(c)}" ${f.open[c] || f.show !== 'all' ? 'open' : ''}>
+      <summary><span class="ico">${catIcon(c)}</span><div class="t">${esc(c)}<div class="prog"><i style="width:${all.length ? b.length / all.length * 100 : 0}%"></i></div></div><span class="mu">${b.length}/${all.length} · ${tl(sum(b, i => i.price))}</span></summary>
+      ${a.map(i => `<div class="row ${i.bought ? 'done' : ''}"><input type="checkbox" data-act="toggleItem" data-id="${i.id}" ${i.bought ? 'checked' : ''}><div class="n" data-act="editItem" data-id="${i.id}"><b>${esc(i.name)}</b><div class="mu">${+i.price ? tl(i.price) : 'fiyat yok'}${+i.inst > 1 ? ` · ${i.inst} taksit (${tl(i.price / i.inst)}/ay)` : ''}${i.by ? ' · ' + esc(i.by) : ''}${i.note ? ' · ' + esc(i.note) : ''}</div></div></div>`).join('')}
+      <div class="row"><button class="btn" data-act="addItem" data-cat="${esc(c)}">+ Ekle</button>${PRESET[c] ? `<button class="btn" data-act="preset" data-cat="${esc(c)}">Hazır liste</button>` : ''}<span class="n"></span><button class="btn" data-act="catMenu" data-cat="${esc(c)}">⋯</button></div>
+    </details>`;
+  }).join('')}`;
+};
+
+V.harcama = () => {
+  const ex = allExp(), sch = schedule(), cm = mkey(new Date());
+  const months = Object.keys(sch).sort();
+  return `
+  <div class="bar"><button class="btn p" data-act="addExp">+ Harcama</button><button class="btn" data-act="csvExp">Excel'e aktar</button></div>
+  <div class="grid">
+    <div class="stat"><small>Toplam</small><b>${tl(sum(ex, e => e.amount))}</b></div>
+    <div class="stat"><small>Bu ay</small><b>${tl(sum(sch[cm] || [], x => x.amt))}</b></div>
+    <div class="stat"><small>Kalan taksit</small><b>${tl(sum(months.filter(m => m > cm).flatMap(m => sch[m]), x => x.amt))}</b></div>
+  </div>
+  ${months.length ? `<h3>Aylık ödeme planı</h3><div class="tw"><table><thead><tr><th>Ay</th><th class="r">Ödenecek</th><th>Kalemler</th></tr></thead><tbody>${months.map(m => `<tr class="${m === cm ? 'cur' : ''}"><td>${m}</td><td class="r">${tl(sum(sch[m], x => x.amt))}</td><td class="mu" style="white-space:normal">${sch[m].map(x => esc(x.name) + (x.n > 1 ? ` (${x.i}/${x.n})` : '')).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <h3>Kalemler</h3>
+  ${ex.length ? `<div class="tw"><table><thead><tr><th>Tarih</th><th>Kalem</th><th>Kategori</th><th class="r">Tutar</th><th class="r">Taksit</th><th>Ekleyen</th></tr></thead><tbody>${ex.map(e => `<tr data-id="${e.id}" data-act="${e.src === 'ev' ? 'editItem' : 'editExp'}"><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td>${esc(e.cat)}</td><td class="r">${tl(e.amount)}</td><td class="r">${+e.inst > 1 ? `${e.inst} × ${tl(e.amount / e.inst)}` : 'Peşin'}</td><td>${esc(e.by)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Harcama yok. Ev sekmesinde alınan ürünler de buraya gelir.</div>'}`;
+};
+
+V.yapilacak = () => {
+  const a = [...D.todos].sort((x, y) => (x.done - y.done) || (x.due || '9').localeCompare(y.due || '9'));
+  return `
+  <div class="bar"><button class="btn p" data-act="addTodo">+ Yapılacak</button>${D.todos.length < 3 ? '<button class="btn" data-act="todoPreset">Hazır düğün listesi</button>' : ''}</div>
+  <div class="card" style="padding:0">${a.map(t => `<div class="row ${t.done ? 'done' : ''}"><input type="checkbox" data-act="toggleTodo" data-id="${t.id}" ${t.done ? 'checked' : ''}><div class="n" data-act="editTodo" data-id="${t.id}"><b>${esc(t.text)}</b><div class="mu">${[t.due, t.by, t.note].filter(Boolean).map(esc).join(' · ')}</div></div></div>`).join('') || '<div class="empty">Liste boş</div>'}</div>`;
+};
+
+// ---- form alanları
+const guestF = () => [
+  {k:'name', label:'Ad Soyad', req:1},
+  {k:'side', label:'Taraf', type:'select', opts:SIDES},
+  {k:'group', label:'Grup', list:[...new Set([...GROUPS, ...D.guests.map(g => g.group).filter(Boolean)])]},
+  {k:'count', label:'Kişi sayısı', type:'number', def:1},
+  {k:'status', label:'Durum', type:'select', opts:STATUS},
+  {k:'table', label:'Masa'},
+  {k:'phone', label:'Telefon', type:'tel'},
+  {k:'note', label:'Not'},
+];
+const itemF = () => [
+  {k:'name', label:'Ürün', req:1},
+  {k:'cat', label:'Kategori', type:'select', opts:D.cats},
+  {k:'price', label:'Fiyat (₺)', type:'number'},
+  {k:'inst', label:'Taksit sayısı (peşin = 1)', type:'number', def:1},
+  {k:'bought', label:'Alındı', type:'check'},
+  {k:'date', label:'Alış tarihi (taksit başlangıcı)', type:'date'},
+  {k:'note', label:'Not / mağaza / link'},
+];
+const expF = [
+  {k:'name', label:'Kalem', req:1},
+  {k:'cat', label:'Kategori', list:EXP_CATS},
+  {k:'amount', label:'Tutar (₺)', type:'number', req:1},
+  {k:'inst', label:'Taksit sayısı (peşin = 1)', type:'number', def:1},
+  {k:'date', label:'Tarih (taksit başlangıcı)', type:'date'},
+  {k:'note', label:'Not'},
+];
+const todoF = [{k:'text', label:'Ne yapılacak', req:1}, {k:'due', label:'Son tarih', type:'date'}, {k:'done', label:'Tamamlandı', type:'check'}, {k:'note', label:'Not'}];
+
+const byId = (list, id) => D[list].find(x => x.id === id);
+const edit = (list, title, fields, obj) => openForm(title, fields, obj,
+  v => mutate(upsert(list, {...obj, ...v, id: obj.id || uid(), by: obj.by || who()})),
+  obj.id ? () => mutate(remove(list, obj.id)) : null);
+
+const ACT = {
+  wdate: () => { const v = prompt('Düğün tarihi (YYYY-AA-GG)', D.date || ''); if (v !== null) mutate(d => { d.date = /^\d{4}-\d{2}-\d{2}$/.test(v.trim()) ? v.trim() : ''; }); },
+  budget: () => { const v = prompt('Toplam bütçe (₺)', D.budget || ''); if (v !== null) mutate(d => { d.budget = +v.replace(/\D/g, '') || 0; }); },
+  addGuest: () => edit('guests', 'Davetli', guestF(), {side: ui.g?.side || 'Ortak', status: 'Bekliyor', count: 1}),
+  editGuest: el => edit('guests', 'Davetli', guestF(), byId('guests', el.dataset.id)),
+  bulkGuest: () => openForm('Toplu davetli ekle', [
+      {k:'names', label:'Her satıra bir isim. "Ad, kişi sayısı" yazılabilir (Excel\'den yapıştır)', type:'textarea', rows:8, ph:'Ahmet Yılmaz, 2\nAyşe Kaya'},
+      {k:'side', label:'Taraf', type:'select', opts:SIDES},
+      {k:'group', label:'Grup', list:GROUPS},
+    ], {}, v => {
+      const rows = v.names.split('\n').map(s => s.split(/[;,\t]/)).filter(p => p[0].trim()).map(p => ({id: uid(), name: p[0].trim(), count: +p[1] || 1, side: v.side, group: v.group, status: 'Bekliyor', by: who()}));
+      if (rows.length) mutate(d => { for (const r of rows) if (!d.guests.some(g => g.id === r.id)) d.guests.push(r); });
+    }),
+  csvGuest: () => csv('davetliler', [['name','Ad'],['side','Taraf'],['group','Grup'],[people,'Kişi'],['status','Durum'],['table','Masa'],['phone','Telefon'],['note','Not'],['by','Ekleyen']], D.guests),
+  addItem: el => edit('items', 'Ürün', itemF(), {cat: el.dataset.cat || D.cats[0], inst: 1}),
+  editItem: el => edit('items', 'Ürün', itemF(), byId('items', el.dataset.id)),
+  toggleItem: el => {
+    const i = byId('items', el.dataset.id);
+    if (el.checked && !+i.price) { el.checked = false; edit('items', 'Alındı — fiyatı gir', itemF(), {...i, bought: true, date: i.date || today()}); }
+    else mutate(upsert('items', {id: i.id, bought: el.checked, date: el.checked ? (i.date || today()) : i.date}));
+  },
+  preset: el => {
+    const c = el.dataset.cat, have = new Set(D.items.filter(i => i.cat === c).map(i => i.name.toLocaleLowerCase('tr')));
+    const add = PRESET[c].filter(n => !have.has(n.toLocaleLowerCase('tr')));
+    if (!add.length) return alert('Hazır listedeki her şey zaten var.');
+    if (!confirm(`${c} için ${add.length} ürün eklensin mi?\n\n${add.join(', ')}`)) return;
+    mutate(d => { for (const n of add) if (!d.items.some(i => i.cat === c && i.name === n)) d.items.push({id: uid(), name: n, cat: c, inst: 1, bought: false, by: who()}); });
+  },
+  addCat: () => { const c = prompt('Yeni kategori adı (ör. Balkon, Çocuk Odası)')?.trim(); if (c) mutate(d => { if (!d.cats.includes(c)) d.cats.push(c); }); },
+  catMenu: el => {
+    const c = el.dataset.cat, n = D.items.filter(i => i.cat === c).length;
+    const v = prompt(`"${c}" için yeni ad yaz.\nSilmek için SİL yaz${n ? ` (içindeki ${n} ürün "Diğer"e taşınır)` : ''}.`, c)?.trim();
+    if (!v || v === c) return;
+    if (v.toLocaleUpperCase('tr') === 'SİL') mutate(d => { d.cats = d.cats.filter(x => x !== c); if (!d.cats.includes('Diğer')) d.cats.push('Diğer'); d.items.forEach(i => { if (i.cat === c) i.cat = 'Diğer'; }); });
+    else mutate(d => { d.cats = d.cats.map(x => x === c ? v : x).filter((x, i, a) => a.indexOf(x) === i); d.items.forEach(i => { if (i.cat === c) i.cat = v; }); });
+  },
+  evShow: el => { ui.e.show = el.dataset.v; save(); render(); },
+  csvItem: () => csv('ev-alisveris', [['cat','Kategori'],['name','Ürün'],[i => i.bought ? 'Evet' : 'Hayır','Alındı'],['price','Fiyat'],['inst','Taksit'],['date','Tarih'],['by','Ekleyen'],['note','Not']], D.items),
+  addExp: () => edit('expenses', 'Harcama', expF, {inst: 1, date: today()}),
+  editExp: el => edit('expenses', 'Harcama', expF, byId('expenses', el.dataset.id)),
+  csvExp: () => csv('harcamalar', [['date','Tarih'],['name','Kalem'],['cat','Kategori'],['amount','Tutar'],[e => +e.inst || 1,'Taksit'],[e => Math.round(e.amount / (+e.inst || 1)),'Aylık'],['by','Ekleyen']], allExp()),
+  addTodo: () => edit('todos', 'Yapılacak', todoF, {}),
+  editTodo: el => edit('todos', 'Yapılacak', todoF, byId('todos', el.dataset.id)),
+  toggleTodo: el => mutate(upsert('todos', {id: el.dataset.id, done: el.checked})),
+  todoPreset: () => mutate(d => { for (const t of TODO_PRESET) if (!d.todos.some(x => x.text === t)) d.todos.push({id: uid(), text: t, done: false, by: who()}); }),
+};
+
+const THEMES = {'':'🌓', light:'☀️', dark:'🌙'};
+const applyTheme = () => { const t = localStorage.theme || ''; t ? document.documentElement.dataset.theme = t : delete document.documentElement.dataset.theme; $('#theme').textContent = THEMES[t]; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0f0c0d' : '#a8436a'; };
+const save = () => { localStorage.tab = tab; localStorage.ui = JSON.stringify(ui); };
+function render() {
+  $('#tabs').innerHTML = TABS.map(([k, i, l]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}"><span>${i}</span>${l}</button>`).join('');
+  $('#who').textContent = '👤 ' + (who() || 'Ben kimim?');
+  const y = scrollY; $('#app').innerHTML = V[tab](); scrollTo(0, y);
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]');
+  if (t) { tab = t.dataset.tab; save(); render(); scrollTo(0, 0); return; }
+  const a = e.target.closest('[data-act]');
+  if (a && ACT[a.dataset.act] && a.tagName !== 'SUMMARY') ACT[a.dataset.act](a);
+});
+document.addEventListener('toggle', e => { const c = e.target.dataset?.cat; if (c && ui.e) { ui.e.open[c] = e.target.open; save(); } }, true);
+document.addEventListener('input', e => {
+  const k = e.target.dataset.f; if (!k) return;
+  const [o, p] = k.split('.'); ui[o][p] = e.target.value; save();
+  const pos = e.target.selectionStart; render();
+  const el = document.querySelector(`[data-f="${k}"]`); el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos);
+});
+$('#who').onclick = () => { const v = prompt('Adın (eklediklerinde görünür)', who()); if (v !== null) { localStorage.who = v.trim(); render(); } };
+$('#theme').onclick = () => { const k = Object.keys(THEMES); localStorage.theme = k[(k.indexOf(localStorage.theme || '') + 1) % k.length]; applyTheme(); };
+applyTheme();
+$('#refresh').onclick = () => refresh(true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+render();
+refresh(true).then(() => { if (!who()) $('#who').click(); });
+</script>
+</body>
+</html>
