@@ -86,9 +86,13 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .empty{text-align:center;color:var(--mu);padding:28px 16px}
 .empty span{font-size:40px;display:block}
 .foot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#lock{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(140deg,#a8436a,#d77a8f 60%,#e9a77f);color:#fff;padding:24px}
+#lock input{font-size:28px;letter-spacing:10px;text-align:center;width:180px;padding:10px;border-radius:14px;border:0;background:#ffffffe6;color:#2a2226}
+#lock p{margin:0;min-height:1.4em}
 </style>
 </head>
 <body>
+<div id="lock"><b style="font-size:42px">💍</b><b>Evcilik</b><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Şifre" aria-label="Şifre"><p id="pinmsg"></p></div>
 <header><b>💍 Evcilik</b><button id="sync" title="Yenile">⟳</button><button id="theme" title="Tema"></button><button id="who"></button></header>
 <main id="app"></main>
 <button id="fab" aria-label="Ekle">+</button>
@@ -499,8 +503,13 @@ $('#theme').onclick = () => { const k = Object.keys(THEMES); localStorage.theme 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 
 applyTheme();
-render();
-refresh(true).then(() => { if (!who()) $('#who').click(); });
+// shortcut: şifre yalnız sayfayı örter; bin herkese açık, gerçek koruma için JSONBin key/private bin gerekir
+const PIN_HASH = 'b44772b12eec5b5e73b363df835f2f14c12f1c740e99145429f12765e7cee0c8';
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const start = () => { $('#lock').remove(); render(); refresh(true).then(() => { if (!who()) $('#who').click(); }); };
+if (localStorage.pin === PIN_HASH) start();
+else { $('#pin').focus(); $('#pin').oninput = async e => { const v = e.target.value; if (v.length < 4) return $('#pinmsg').textContent = '';
+  if (await sha(v) === PIN_HASH) { localStorage.pin = PIN_HASH; start(); } else $('#pinmsg').textContent = 'Şifre yanlış'; }; }
 
 // kart hesabı öz-kontrolü (yanlışsa konsola yazar)
 (() => {
